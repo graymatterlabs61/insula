@@ -1,0 +1,61 @@
+id: moss-image
+name: MOSS Image
+publisher: OpenMOSS
+description: "OpenMOSS's image model with a Qwen 3.5 9B text encoder. Apache licensed."
+modality: image
+tasks: [ t2i ]
+engine: sd
+status: ready
+sd:
+  recipe: moss-image-sft
+  defaults:
+    steps: 20
+    cfg: 3
+    width: 1024
+    height: 1024
+arch: moss-image
+params_b: 5
+content: unknown
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+common_files:
+  - role: llm
+    repo: Comfy-Org/MOSS-Image
+    path: text_encoders/qwen3.5_9b_int8_convrot.safetensors
+    bytes: 9748121532
+    dest: text_encoders
+    revision: 2929efe3cdd506c0a430bcfca70a9a8d805cc095
+    sha256: 32e3787472f708fa5f83624acbf5ef23f7fc89c439e05065ea57cfe5a97f025a
+  - role: tokenizer
+    repo: OpenMOSS-Team/MOSS-Image-SFT
+    path: tokenizer/tokenizer.json
+    bytes: 19989325
+    dest: tokenizers/qwen3.5
+    revision: f972bd4b4b9e3852133cc5da954d87bc32cd8fb9
+    sha256: 06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523
+  - role: vae
+    repo: Comfy-Org/MOSS-Image
+    path: vae/flux2-vae.safetensors
+    bytes: 336211292
+    dest: vae
+    revision: 2929efe3cdd506c0a430bcfca70a9a8d805cc095
+    sha256: 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3
+variants:
+  - id: int8
+    label: INT8
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/MOSS-Image
+        path: diffusion_models/moss_image_sft_int8_convrot.safetensors
+        bytes: 5413698958
+        dest: diffusion_models
+        revision: 2929efe3cdd506c0a430bcfca70a9a8d805cc095
+        sha256: b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f
+tags: []
+verified: true

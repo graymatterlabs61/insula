@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": { "correctness": "error" },
+  "ignorePatterns": [".claude/**"],
+  "overrides": [
+    {
+      "files": [
+        "apps/server/test/engines.test.ts",
+        "apps/web/src/components/CommandMenu.tsx",
+        "apps/web/src/screens/Create.tsx",
+        "packages/core/test/schema.test.ts"
+      ],
+      "rules": { "no-unused-vars": "off" }
+    },
+    {
+      "files": ["apps/web/src/components/CommandMenu.tsx"],
+      "rules": { "no-unused-expressions": "off" }
+    },
+    {
+      "files": ["scripts/with-env.mjs"],
+      "rules": { "unicorn/no-empty-file": "off" }
+    }
+  ]
+}

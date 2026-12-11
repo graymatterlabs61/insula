@@ -1,0 +1,47 @@
+name: Publish model list
+
+# Signs catalog/feed/models.json when a model file changes on main, so every Insula picks it up within a day.
+# Needs the repo secret CATALOG_SIGNING_KEY (the PEM from npm run catalog:keygen).
+on:
+  push:
+    branches: [main]
+    paths: ['catalog/*.yaml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Write signing key
+        env:
+          KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          test -n "$KEY" || { echo "::error::Add the CATALOG_SIGNING_KEY secret first"; exit 1; }
+          printf '%s' "$KEY" > "$RUNNER_TEMP/k.pem"
+      - run: npm run catalog:sync -- --check
+      - run: npm run catalog:publish
+        env:
+          INSULA_CATALOG_KEY: ${{ runner.temp }}/k.pem
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/k.pem"
+      - name: Commit the signed list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog/feed
+          git diff --cached --quiet || (git commit -m "chore(catalog): publish signed model list" && git push)

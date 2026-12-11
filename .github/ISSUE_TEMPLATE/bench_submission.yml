@@ -1,0 +1,47 @@
+name: Bench submission
+description: Share `insula bench` numbers for your GPU so everyone with the same card gets measured grades.
+labels: [bench]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The best way to submit is a pull request that adds your file to `catalog/measurements/` (see `catalog/measurements/README.md`).
+        No time for a PR? Attach the file here and we'll add it.
+
+        1. Install the models you want to measure.
+        2. Run `insula bench` (or `npx insula-studio bench`). Add `--models a,b` to measure only some.
+        3. It writes a JSON file to `~/Insula/measurements/`.
+  - type: textarea
+    id: file
+    attributes:
+      label: Bench file
+      description: Drag the JSON file here, or paste its contents.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and VRAM
+      placeholder: "NVIDIA GeForce RTX 3090, 24 GB"
+    validations:
+      required: true
+  - type: input
+    id: backend
+    attributes:
+      label: Backend
+      placeholder: "CUDA / Metal / Vulkan / CPU"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Insula version
+      description: Output of `insula --version`.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything unusual, such as other apps using the GPU, a laptop on battery, or a run that ran out of memory.

@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-07T19:16:23.903Z",
+  "engines": {
+    "llama": {
+      "version": "b13045",
+      "repo": "ggml-org/llama.cpp",
+      "assets": {
+        "windows-x64-cuda": {
+          "name": "llama-b13045-bin-win-cuda-12.4-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-win-cuda-12.4-x64.zip",
+          "sha256": "4bb811559913f73c3168fd011d33eaee2ce6ffae953c373c8f39b6908cf651f2"
+        },
+        "windows-x64-vulkan": {
+          "name": "llama-b13045-bin-win-vulkan-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-win-vulkan-x64.zip",
+          "sha256": "23aa569bf57261b23feeb1f921d437e812c26136181fbecfe57ba709f5f8be31"
+        },
+        "windows-x64-cpu": {
+          "name": "llama-b13045-bin-win-cpu-x64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-win-cpu-x64.zip",
+          "sha256": "02c73a47eb518f9ccb4b1f6bff6e37114da92013d7397df17fc2ab4c9b5145b6"
+        },
+        "windows-arm64-cpu": {
+          "name": "llama-b13045-bin-win-cpu-arm64.zip",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-win-cpu-arm64.zip",
+          "sha256": "f1fb1a191aaa60cdccdbdcbc3a7079b1b8dba18cdd998b8d65e6a9f1851effb7"
+        },
+        "macos-arm64-metal": {
+          "name": "llama-b13045-bin-macos-arm64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-macos-arm64.tar.gz",
+          "sha256": "1e62f04509ecbf31611e45945a532d5dfc3dca421578a2f1af53edac33fc1a92"
+        },
+        "macos-x64-cpu": {
+          "name": "llama-b13045-bin-macos-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-macos-x64.tar.gz",
+          "sha256": "18bcefeeef14f28b033cbe2dfbf39e1da1468f3b340338d8c292fca181559cc7"
+        },
+        "linux-x64-vulkan": {
+          "name": "llama-b13045-bin-ubuntu-vulkan-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-ubuntu-vulkan-x64.tar.gz",
+          "sha256": "932e6d23b2cc574e335cbe4767bcd25e37123d13072cf80992b938d279d1f500"
+        },
+        "linux-x64-cpu": {
+          "name": "llama-b13045-bin-ubuntu-x64.tar.gz",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/llama-b13045-bin-ubuntu-x64.tar.gz",
+          "sha256": "a93674bf0692863c3f56551810a9498dc0b26c9e4c72e5798e4f47753d7d2abb"
+        }
+      },
+      "extras": {
+        "windows-x64-cuda": [
+          {
+            "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13045/cudart-llama-bin-win-cuda-12.4-x64.zip",
+            "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+          }
+        ]
+      }
+    },
+    "sd": {
+      "version": "master-1203-da1c031",
+      "repo": "leejet/stable-diffusion.cpp",
+      "assets": {
+        "windows-x64-cuda": {
+          "name": "sd-master-da1c031-bin-win-cuda12-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-win-cuda12-x64.zip",
+          "sha256": "56024e6e0d0021e545566fc35ddc7034c482dfbc2fda79e59aac3a53e7725507"
+        },
+        "windows-x64-vulkan": {
+          "name": "sd-master-da1c031-bin-win-vulkan-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-win-vulkan-x64.zip",
+          "sha256": "01146642e16092308ac55cb1a34bd214ac177c4ec44d40023c605eea8bb4b36f"
+        },
+        "windows-x64-cpu": {
+          "name": "sd-master-da1c031-bin-win-cpu-x64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-win-cpu-x64.zip",
+          "sha256": "7f19e922fc5d0648b80db506397c6652e36d4eb1bef9564dc43fa270799d0827"
+        },
+        "macos-arm64-metal": {
+          "name": "sd-master-da1c031-bin-Darwin-macOS-26.7.2-arm64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-Darwin-macOS-26.7.2-arm64.zip",
+          "sha256": "994f41af5a98e65dd6229b866ee16a12e11e38e3e5c31cf8deed858b823a9a5d"
+        },
+        "linux-x64-vulkan": {
+          "name": "sd-master-da1c031-bin-Linux-Ubuntu-26.04-x86_64-vulkan.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-Linux-Ubuntu-26.04-x86_64-vulkan.zip",
+          "sha256": "68afd5f7eb5684e26cdcf6d4ea6037c38ca467ce91809bc2fedf651e62e74697"
+        },
+        "linux-x64-cpu": {
+          "name": "sd-master-da1c031-bin-Linux-Ubuntu-26.04-x86_64.zip",
+          "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/sd-master-da1c031-bin-Linux-Ubuntu-26.04-x86_64.zip",
+          "sha256": "461476e73a9b70b7d127456826d642e85b93f4cea97cc2bd27e43803245c2325"
+        }
+      },
+      "extras": {
+        "windows-x64-cuda": [
+          {
+            "name": "cudart-sd-bin-win-cu12-x64.zip",
+            "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1203-da1c031/cudart-sd-bin-win-cu12-x64.zip",
+            "sha256": "fe20366827d357c00797eebb58244dddab7fd9a348d70090c3871004c320f38d"
+          }
+        ]
+      }
+    }
+  }
+}

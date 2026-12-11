@@ -1,0 +1,42 @@
+id: sd-1.5
+name: Stable Diffusion 1.5
+publisher: Stable Diffusion community
+description: "Old but light. Runs on 4 GB cards and even on a CPU, and has a huge LoRA library."
+modality: image
+tasks: [ t2i, i2i ]
+engine: sd
+status: ready
+sd:
+  recipe: sd1-checkpoint
+  defaults:
+    steps: 25
+    cfg: 7
+    width: 512
+    height: 512
+arch: sd15
+params_b: 1.07
+content: unknown
+content_note: No published safety tuning details.
+license:
+  id: creativeml-openrail-m
+  url: "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/blob/main/LICENSE.md"
+  commercial_use: conditional
+  outputs_commercial: conditional
+  note: Use-based restrictions apply.
+gated: false
+source: "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5"
+common_files: []
+variants:
+  - id: fp16
+    label: FP16
+    quality: 100
+    files:
+      - role: model
+        repo: stable-diffusion-v1-5/stable-diffusion-v1-5
+        path: v1-5-pruned-emaonly.safetensors
+        bytes: 4265146304
+        dest: checkpoints
+        sha256: 6ce0161689b3853acaa03779ec93eafe75a02f4ced659bee03f50797806fa2fa
+        revision: 451f4fe16113bff5a5d2269ed5ad43b0592e9a14
+tags: [ older ]
+verified: true

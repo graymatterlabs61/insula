@@ -1,0 +1,39 @@
+id: qwen3-30b-a3b-instruct-2507
+name: Qwen3 30B A3B Instruct 2507
+publisher: Qwen
+description: "Mixture of experts: 30B of knowledge, but only 3B active per token, so it stays quick even when part of it sits in system RAM."
+modality: llm
+tasks: [ chat, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 48
+  n_kv_heads: 4
+  head_dim: 128
+  ctx_default: 16384
+  ctx_max: 262144
+  active_params_b: 3.3
+params_b: 30.5
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 72
+    files:
+      - role: model
+        repo: unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF
+        path: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+        bytes: 18556686752
+        dest: llm/qwen3-30b-a3b-instruct-2507
+        sha256: 6c997b8af17debdfb01d890214400ccbab00db6acc0ba8da5de1cc906c4774d0
+        revision: eea7b2be5805a5f151f8847ede8e5f9a9284bf77
+tags: []
+verified: true

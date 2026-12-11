@@ -1,0 +1,66 @@
+id: flux2-klein-4b
+name: FLUX.2 klein 4B
+publisher: Black Forest Labs
+description: Compact FLUX.2 that renders in 4 steps. Apache licensed and friendly to 8 GB cards.
+modality: image
+tasks: [ t2i ]
+engine: sd
+status: ready
+sd:
+  recipe: flux2-klein-4b
+  defaults:
+    steps: 4
+    cfg: 1
+    width: 1024
+    height: 1024
+arch: flux2klein
+params_b: 4.0
+content: filtered
+content_note: Vendor filtered pretraining data.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+common_files:
+  - role: llm
+    repo: Comfy-Org/flux2-klein-4B
+    path: split_files/text_encoders/qwen_3_4b.safetensors
+    bytes: 8044982048
+    dest: text_encoders
+    sha256: 6c671498573ac2f7a5501502ccce8d2b08ea6ca2f661c458e708f36b36edfc5a
+    revision: 5b3abca5c0dc1ecd4eaf3340868d09063fc1c965
+  - role: vae
+    repo: Comfy-Org/flux2-klein-4B
+    path: split_files/vae/flux2-vae.safetensors
+    bytes: 336211292
+    dest: vae
+    sha256: 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3
+    revision: 5b3abca5c0dc1ecd4eaf3340868d09063fc1c965
+variants:
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: leejet/FLUX.2-klein-4B-GGUF
+        path: flux-2-klein-4b-Q8_0.gguf
+        bytes: 4300629440
+        dest: diffusion_models
+        sha256: 0bba6951258ec8f92d51114a8fa13e66828297bfff58a738f52729b3ef66fa28
+        revision: 3b1f5a9dc3abb32238b053aeb3d823c30afdacbd
+  - id: q4_0
+    label: Q4_0
+    quality: 80
+    files:
+      - role: diffusion_model
+        repo: leejet/FLUX.2-klein-4B-GGUF
+        path: flux-2-klein-4b-Q4_0.gguf
+        bytes: 2460378560
+        dest: diffusion_models
+        sha256: d1023499ef3f2f82ff7c50e6778495195c1b6cc34835741778868428111f9ff4
+        revision: 3b1f5a9dc3abb32238b053aeb3d823c30afdacbd
+tags: [ starter ]
+verified: true

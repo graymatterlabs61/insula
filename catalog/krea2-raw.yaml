@@ -1,0 +1,67 @@
+id: krea2-raw
+name: Krea 2 Raw
+publisher: Krea
+description: "The undistilled Krea 2 base. Slower than Turbo, more varied, and the model most Krea 2 LoRAs are trained on."
+modality: image
+tasks: [ t2i, i2i ]
+engine: sd
+status: ready
+sd:
+  recipe: krea2-raw
+  defaults:
+    steps: 20
+    cfg: 3.5
+    width: 1024
+    height: 1024
+arch: krea2
+params_b: 12.9
+content: unknown
+content_note: No published details on safety tuning.
+license:
+  id: krea-2-community-license
+  url: "https://huggingface.co/krea/Krea-2-Turbo/blob/main/LICENSE.pdf"
+  commercial_use: conditional
+  outputs_commercial: conditional
+  note: "Krea 2 Community License. Read it before commercial use."
+gated: false
+source: "https://huggingface.co/krea/Krea-2-Raw"
+common_files:
+  - role: llm
+    repo: Comfy-Org/Krea-2
+    path: text_encoders/qwen3vl_4b_fp8_scaled.safetensors
+    bytes: 5242467968
+    dest: text_encoders
+    revision: 588feaf955b08b9ac4723eeb751752ab045dba71
+    sha256: 54bd5144df0bbc25dd6ccadfcb826b521445a1b06ae5a42570bdd2974ca87094
+  - role: vae
+    repo: Comfy-Org/Krea-2
+    path: vae/qwen_image_vae.safetensors
+    bytes: 253806246
+    dest: vae
+    revision: 588feaf955b08b9ac4723eeb751752ab045dba71
+    sha256: a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f
+variants:
+  - id: bf16
+    label: BF16
+    quality: 100
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Krea-2
+        path: diffusion_models/krea2_raw_bf16.safetensors
+        bytes: 26283332608
+        dest: diffusion_models
+        revision: 588feaf955b08b9ac4723eeb751752ab045dba71
+        sha256: f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7
+  - id: fp8
+    label: FP8
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Krea-2
+        path: diffusion_models/krea2_raw_fp8_scaled.safetensors
+        bytes: 13141730784
+        dest: diffusion_models
+        revision: 588feaf955b08b9ac4723eeb751752ab045dba71
+        sha256: 48cd5d6c100297968349b41a8e77c6591d1dac18a215807f5f25f59e5c54cd61
+tags: []
+verified: true

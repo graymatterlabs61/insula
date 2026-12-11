@@ -1,0 +1,50 @@
+id: qwen3-8b-abliterated
+name: Qwen3 8B Abliterated
+publisher: huihui-ai
+description: Qwen3 8B with its refusal behavior removed by abliteration. Answers what the original would decline.
+modality: llm
+tasks: [ chat, reasoning, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 36
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 16384
+  ctx_max: 32768
+params_b: 8.2
+content: unfiltered
+content_note: Safety tuning removed (abliterated).
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/huihui-ai/Huihui-Qwen3-8B-abliterated-v2"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 70
+    files:
+      - role: model
+        repo: mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF
+        path: Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf
+        bytes: 5027780352
+        dest: llm/qwen3-8b-abliterated
+        sha256: 0bdba3b32d450374b3c404d9ad531703db139b33798149efc84e2bce45eedbb5
+        revision: 64c8e52a68276ef181b7695813c5883070b783a0
+  - id: q8_0
+    label: Q8_0
+    quality: 93
+    files:
+      - role: model
+        repo: mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF
+        path: Huihui-Qwen3-8B-abliterated-v2.Q8_0.gguf
+        bytes: 8709515008
+        dest: llm/qwen3-8b-abliterated
+        sha256: b8769fc34d064ccb52667504931bb4ae997eab5d8a22842f18dc55eea378b9b8
+        revision: 64c8e52a68276ef181b7695813c5883070b783a0
+tags: []
+verified: true

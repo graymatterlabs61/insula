@@ -1,0 +1,39 @@
+id: gpt-oss-20b
+name: gpt-oss 20B
+publisher: OpenAI
+description: Open-weight reasoning model with adjustable effort. Mixture of experts with about 3.6B active parameters.
+modality: llm
+tasks: [ chat, reasoning, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 24
+  n_kv_heads: 8
+  head_dim: 64
+  ctx_default: 16384
+  ctx_max: 131072
+  active_params_b: 3.6
+params_b: 20.9
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/openai/gpt-oss-20b"
+common_files: []
+variants:
+  - id: mxfp4
+    label: MXFP4
+    quality: 90
+    files:
+      - role: model
+        repo: ggml-org/gpt-oss-20b-GGUF
+        path: gpt-oss-20b-MXFP4.gguf
+        bytes: 12109566624
+        dest: llm/gpt-oss-20b
+        sha256: 27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
+        revision: 41e8a94d15d62070b36cf4553a0250717ecf46b8
+tags: []
+verified: true

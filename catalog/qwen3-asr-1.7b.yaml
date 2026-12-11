@@ -1,0 +1,45 @@
+id: qwen3-asr-1.7b
+name: Qwen3 ASR 1.7B
+publisher: Qwen
+description: "Speech to text for the mic button. Top open model on the English ASR leaderboard, 30 languages. Runs on the chat engine."
+modality: audio
+tasks: [ asr ]
+engine: llama
+status: ready
+llm:
+  n_layers: 28
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 8192
+  ctx_max: 65536
+params_b: 1.7
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+common_files: []
+variants:
+  - id: q8_0
+    label: Q8_0 + audio encoder
+    quality: 98
+    files:
+      - role: model
+        repo: ggml-org/Qwen3-ASR-1.7B-GGUF
+        path: Qwen3-ASR-1.7B-Q8_0.gguf
+        bytes: 2165035232
+        dest: llm/qwen3-asr-1.7b
+        sha256: cd5f5ce9d7c9c03ff47d54d7f2726e63a39e61e3001640c5d08b6e4d3aed1e6d
+        revision: 3b2c29585c2180452ccb14d3b6b58127f352400d
+      - role: mmproj
+        repo: ggml-org/Qwen3-ASR-1.7B-GGUF
+        path: mmproj-Qwen3-ASR-1.7B-Q8_0.gguf
+        bytes: 355709376
+        dest: llm/qwen3-asr-1.7b
+        sha256: 24eaf9a96fa94fe36ed0c1de68d44cccdb3f2229ee614e5b1b5bab951bc37883
+        revision: 3b2c29585c2180452ccb14d3b6b58127f352400d
+tags: [ voice ]
+verified: true

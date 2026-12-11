@@ -1,0 +1,80 @@
+id: flux1-schnell
+name: FLUX.1 schnell
+publisher: Black Forest Labs
+description: "Four-step FLUX. Fast drafts with the FLUX look, Apache licensed."
+modality: image
+tasks: [ t2i ]
+engine: sd
+status: ready
+sd:
+  recipe: flux1-schnell
+  defaults:
+    steps: 4
+    cfg: 1
+    width: 1024
+    height: 1024
+arch: flux
+params_b: 11.9
+content: filtered
+content_note: Vendor filtered pretraining data.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/black-forest-labs/FLUX.1-schnell"
+common_files:
+  - role: clip_l
+    repo: comfyanonymous/flux_text_encoders
+    path: clip_l.safetensors
+    bytes: 246144152
+    dest: text_encoders
+    sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd
+    revision: 6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5
+  - role: vae
+    repo: Comfy-Org/z_image_turbo
+    path: split_files/vae/ae.safetensors
+    bytes: 335304388
+    dest: vae
+    sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+    revision: 6fc90a3b1b653e935a0d175e260736de25b84df5
+variants:
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: leejet/FLUX.1-schnell-gguf
+        path: flux1-schnell-q8_0.gguf
+        bytes: 12801721248
+        dest: diffusion_models
+        sha256: 098c424cfa97526d9227da984563ad1509298f7573458ed210cd5ba0220ab635
+        revision: 6aed6e76e52ba97c0050cbb5b595bfb779a19545
+      - role: t5xxl
+        repo: comfyanonymous/flux_text_encoders
+        path: t5xxl_fp16.safetensors
+        bytes: 9787841024
+        dest: text_encoders
+        sha256: 6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635
+        revision: 6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5
+  - id: q4_k
+    label: Q4_K
+    quality: 80
+    files:
+      - role: diffusion_model
+        repo: leejet/FLUX.1-schnell-gguf
+        path: flux1-schnell-q4_k.gguf
+        bytes: 6884606880
+        dest: diffusion_models
+        sha256: 619697cc4c2bf587416aa1afa98d474a44c80eb4e3a3f64ea8f99ab0ed9adb7a
+        revision: 6aed6e76e52ba97c0050cbb5b595bfb779a19545
+      - role: t5xxl
+        repo: comfyanonymous/flux_text_encoders
+        path: t5xxl_fp8_e4m3fn.safetensors
+        bytes: 4893934904
+        dest: text_encoders
+        sha256: 7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09
+        revision: 6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5
+tags: [ older ]
+verified: true

@@ -1,0 +1,6099 @@
+{
+ "engine": "master-1203-da1c031-windows-x64-cuda",
+ "recipes": [
+  {
+   "id": "anima",
+   "name": "Anima",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 0.6B Base Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "anima-edit",
+   "name": "Anima Edit (LoRA)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 0.6B Base Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "boogu-image",
+   "name": "Boogu Image Base",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "boogu-image-edit",
+   "name": "Boogu Image Edit",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "img_cfg_scale": 1,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "chroma",
+   "name": "Chroma",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "chroma-radiance",
+   "name": "Chroma Radiance",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "cosxl-edit",
+   "name": "CosXL Edit",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "img_cfg_scale": 1.5,
+    "sampling_method": "euler_a",
+    "scheduler": "karras"
+   }
+  },
+  {
+   "id": "ernie-image",
+   "name": "ERNIE Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Ministral 3 3B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "ernie-image-turbo",
+   "name": "ERNIE Image Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Ministral 3 3B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 8,
+    "width": 1024
+   }
+  },
+  {
+   "id": "fibo2-dev",
+   "name": "Fibo 2.0 Dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "FLUX.2 VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "fibo2-edit-turbo",
+   "name": "Fibo 2.0 Edit Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "FLUX.2 VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flex2",
+   "name": "Flex.2 Preview",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux1-canny",
+   "name": "FLUX.1 Canny dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 30,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux1-depth",
+   "name": "FLUX.1 Depth dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 10,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "flux",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux1-dev",
+   "name": "FLUX.1 dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux1-fill",
+   "name": "FLUX.1 Fill dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 30,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "flux",
+    "steps": 20,
+    "strength": 1,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux1-kontext",
+   "name": "FLUX.1 Kontext dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 2.5,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "flux1-schnell",
+   "name": "FLUX.1 schnell",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux2-dev",
+   "name": "FLUX.2 dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Mistral Small 3.2 24B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "distilled_guidance": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux2-klein-4b",
+   "name": "FLUX.2 Klein 4B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux2-klein-9b",
+   "name": "FLUX.2 Klein 9B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 8B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux2-klein-base-4b",
+   "name": "FLUX.2 Klein Base 4B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux2-klein-base-9b",
+   "name": "FLUX.2 Klein Base 9B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 8B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux3-klein",
+   "name": "FLUX.3 Image Klein",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 16,
+    "width": 1024
+   }
+  },
+  {
+   "id": "flux3-klein-base",
+   "name": "FLUX.3 Image Klein Base",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "hidream-o1-dev",
+   "name": "HiDream O1 Image dev",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "hunyuan-video-15-i2v",
+   "name": "HunyuanVideo 1.5 I2V",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "ByT5 Small GlyphXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "HunyuanVideo 1.5 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAEHV 1.5"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 6,
+    "flow_shift": 7,
+    "height": 720,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "hunyuan-video-15-t2v",
+   "name": "HunyuanVideo 1.5 T2V",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "ByT5 Small GlyphXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "HunyuanVideo 1.5 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAEHV 1.5"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 6,
+    "flow_shift": 9,
+    "height": 720,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "hyperflow-h3-flash-fl2va",
+   "name": "HyperFlow H3 Flash FL2VA",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "HyperFlow H3 Flash FL2VA Transformer"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision tower (when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "custom_sigmas": [
+     1,
+     0.982655942,
+     0.914642572,
+     0.674755692,
+     0.385223746,
+     0.159055337,
+     0
+    ],
+    "flow_shift": 12,
+    "fps": 24,
+    "height": 768,
+    "sampling_method": "euler",
+    "steps": 6,
+    "video_frames": 124,
+    "width": 1344
+   }
+  },
+  {
+   "id": "hyperflow-h3-flash-ref2va",
+   "name": "HyperFlow H3 Flash Ref2VA",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "HyperFlow H3 Flash REF2VA Transformer"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision tower (required for reference images when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "custom_sigmas": [
+     1,
+     0.982655942,
+     0.914642572,
+     0.674755692,
+     0.385223746,
+     0.159055337,
+     0
+    ],
+    "flow_shift": 12,
+    "fps": 24,
+    "height": 768,
+    "sampling_method": "euler",
+    "steps": 6,
+    "video_frames": 124,
+    "width": 1344
+   }
+  },
+  {
+   "id": "ideogram4",
+   "name": "Ideogram 4",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "uncond_diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Unconditional diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 7,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "instruct-pix2pix",
+   "name": "Instruct-Pix2Pix",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "img_cfg_scale": 1,
+    "sampling_method": "euler_a",
+    "scheduler": "karras",
+    "steps": 10
+   }
+  },
+  {
+   "id": "iris-3b",
+   "name": "Iris 3B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 3,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "krea2-raw",
+   "name": "Krea 2 Raw",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "krea2-raw-edit",
+   "name": "Krea 2 Raw Edit (LoRA)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "krea2-turbo",
+   "name": "Krea 2 Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 8,
+    "width": 1024
+   }
+  },
+  {
+   "id": "krea2-turbo-edit",
+   "name": "Krea 2 Turbo Edit (LoRA)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 8,
+    "width": 1024
+   }
+  },
+  {
+   "id": "lens",
+   "name": "LENS",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "GPT-OSS 20B Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "GPT-OSS tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "lens-turbo",
+   "name": "LENS Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "GPT-OSS 20B Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "GPT-OSS tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "lingbot-video-dense",
+   "name": "LingBot Video Dense 1.3B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "height": 480,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 832
+   }
+  },
+  {
+   "id": "lingbot-video-moe",
+   "name": "LingBot Video MoE 30B A3B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "height": 480,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 832
+   }
+  },
+  {
+   "id": "llada-image",
+   "name": "LLaDA Image (base)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "LLaDA-Image Base Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "LLaDA tokenizer.json"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "LLaDA Base Connectors"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "llada_image",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "llada-image-turbo",
+   "name": "LLaDA Image Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "LLaDA-Image Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "LLaDA tokenizer.json"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "LLaDA Turbo Connectors"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "longcat-image",
+   "name": "LongCat Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 768,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1344
+   }
+  },
+  {
+   "id": "longcat-image-edit",
+   "name": "LongCat Image Edit",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "ltx23-dev",
+   "name": "LTX 2.3 dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 3 12B Text Encoder"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Embeddings Connectors"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "fps": 24,
+    "height": 512,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 768
+   }
+  },
+  {
+   "id": "ltx23-distilled",
+   "name": "LTX 2.3 Distilled 1.1",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 3 12B Text Encoder"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Embeddings Connectors"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "fps": 24,
+    "height": 512,
+    "sampling_method": "euler",
+    "steps": 8,
+    "video_frames": 121,
+    "width": 768
+   }
+  },
+  {
+   "id": "ltx25-dev",
+   "name": "LTX 2.5 dev",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "LTX-2.5 Gemma 4 12B with projection"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.5 Conv Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "LTX 2.5 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "fps": 24,
+    "height": 512,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 768
+   }
+  },
+  {
+   "id": "mage-flow",
+   "name": "Mage Flow",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "mage-flow-edit",
+   "name": "Mage Flow Edit",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "mage-flow-turbo",
+   "name": "Mage Flow Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 4,
+    "width": 1024
+   }
+  },
+  {
+   "id": "ming-image",
+   "name": "Ming Image 0.1",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Ling Mini 2.0 Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Ling tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 12,
+    "width": 1024
+   }
+  },
+  {
+   "id": "minimax-h3-fl2va",
+   "name": "MiniMax H3 FL2VA",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision tower (when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "fps": 24,
+    "height": 768,
+    "sampling_method": "euler",
+    "video_frames": 56,
+    "width": 1344
+   }
+  },
+  {
+   "id": "minimax-h3-image",
+   "name": "MiniMax H3 Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision tower (required when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "MiniMax-H3-Image 2D VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "custom_sigmas": [
+     1,
+     0.9675236940383911,
+     0.8875485062599182,
+     0.75,
+     0.5327739119529724,
+     0.23200887441635132,
+     0
+    ],
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 6,
+    "width": 1024
+   }
+  },
+  {
+   "id": "minimax-h3-ref2va",
+   "name": "MiniMax H3 Ref2VA",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision tower (required for image/video references when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Video VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "audio_vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "MiniMax H3 Audio VAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "fps": 24,
+    "height": 768,
+    "sampling_method": "euler",
+    "video_frames": 56,
+    "width": 1344
+   }
+  },
+  {
+   "id": "minit2i",
+   "name": "MiniT2I",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "FLAN-T5 Large"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 2.5,
+    "height": 512,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "moss-image-base",
+   "name": "MOSS Image Base",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3.5 9B Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Qwen 3.5 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "flow_shift": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "moss-image-sft",
+   "name": "MOSS Image SFT",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3.5 9B Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Qwen 3.5 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "flow_shift": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "nucleus-image",
+   "name": "Nucleus Image (Sparse MoE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "Qwen Image VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "height": 768,
+    "sampling_method": "euler",
+    "steps": 24,
+    "width": 768
+   }
+  },
+  {
+   "id": "ovis-image",
+   "name": "Ovis Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Ovis 2.5 Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "p-h3-image",
+   "name": "P-H3-Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "MiniMax-H3 Qwen 3 VL 32B or P-H3 Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required when not included in the text encoder)"
+    },
+    {
+     "id": "embeddings_connectors",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": false,
+     "label": "P-H3 Text Connector (for Qwen 3 VL 4B, when not included in the text encoder)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "P-H3 Image VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "custom_sigmas": [
+     1,
+     0.984753,
+     0.967905,
+     0.951688,
+     0.925372,
+     0.881923,
+     0.810083,
+     0.528718,
+     0
+    ],
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 8,
+    "width": 1024
+   }
+  },
+  {
+   "id": "pid",
+   "name": "PiD (Flux / Z-Image VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-15",
+   "name": "PiD 1.5 (Flux / Z-Image VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-15-flux2",
+   "name": "PiD 1.5 (Flux.2 VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-15-qwen-image",
+   "name": "PiD 1.5 (Qwen Image VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-15-sd3",
+   "name": "PiD 1.5 (SD3 VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-flux2",
+   "name": "PiD (Flux.2 VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-qwen-image",
+   "name": "PiD (Qwen Image VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pid-sd3",
+   "name": "PiD (SD3 VAE)",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Gemma 2 2B ELM Text Encoder"
+    },
+    {
+     "id": "tokenizer",
+     "category": "tokenizers",
+     "categories": [
+      "tokenizers"
+     ],
+     "required": true,
+     "label": "Gemma 2 tokenizer.json"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 2048,
+    "sampling_method": "lcm",
+    "scheduler": "lcm",
+    "steps": 4,
+    "width": 2048
+   }
+  },
+  {
+   "id": "pixart-alpha-1024",
+   "name": "PixArt Alpha XL 1024",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "pixart-alpha-512",
+   "name": "PixArt Alpha XL 512",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "height": 512,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "pixart-sigma",
+   "name": "PixArt Sigma XL 1024",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "qwen-image",
+   "name": "Qwen Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "qwen-image-21",
+   "name": "Qwen Image 2.1",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAEQI2.1"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "qwen-image-21-turbo",
+   "name": "Qwen Image 2.1 Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 8B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAEQI2.1"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "custom_sigmas": [
+     1,
+     0.978453,
+     0.95418,
+     0.926626,
+     0.89508,
+     0.845148,
+     0.704534,
+     0.414568,
+     0
+    ],
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 8,
+    "width": 1024
+   }
+  },
+  {
+   "id": "qwen-image-edit",
+   "name": "Qwen Image Edit",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "qwen-image-edit-2509",
+   "name": "Qwen Image Edit 2509",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "qwen-image-edit-2511",
+   "name": "Qwen Image Edit 2511",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "llm_vision",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders",
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "Vision projector (required for separate GGUF text encoders)"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Qwen Image VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "qwen-image-layered",
+   "name": "Qwen Image Layered",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 2.5 VL 7B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": true,
+     "label": "Qwen Image Layered VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "height": 640,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 640
+   }
+  },
+  {
+   "id": "sd-turbo",
+   "name": "SD Turbo",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 512,
+    "sampling_method": "euler",
+    "scheduler": "discrete",
+    "steps": 1,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd1-checkpoint",
+   "name": "SD 1.x",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE override"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 512,
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd1-controlnet",
+   "name": "SD 1.5 ControlNet",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "control_net",
+     "category": "controlnet",
+     "categories": [
+      "controlnet"
+     ],
+     "required": true,
+     "label": "ControlNet"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 512,
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd1-inpainting",
+   "name": "SD 1.5 Inpainting",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 512,
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd2-512-checkpoint",
+   "name": "SD 2.1 512",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 512,
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd2-768-checkpoint",
+   "name": "SD 2.1 768",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 768,
+    "steps": 20,
+    "width": 768
+   }
+  },
+  {
+   "id": "sd2-inpainting",
+   "name": "SD 2 Inpainting",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7.5,
+    "height": 512,
+    "sampling_method": "euler_a",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 512
+   }
+  },
+  {
+   "id": "sd3-medium",
+   "name": "SD 3 Medium",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 7,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sd35-large",
+   "name": "SD 3.5 Large",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "clip_g",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-G"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 3.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sd35-medium",
+   "name": "SD 3.5 Medium",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "clip_l",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-L"
+    },
+    {
+     "id": "clip_g",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "CLIP-G"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "T5"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sdxl-checkpoint",
+   "name": "SDXL",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE override"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sdxl-controlnet",
+   "name": "SDXL ControlNet",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "control_net",
+     "category": "controlnet",
+     "categories": [
+      "controlnet"
+     ],
+     "required": true,
+     "label": "ControlNet"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 5,
+    "height": 1024,
+    "sampling_method": "euler_a",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sdxl-inpainting",
+   "name": "SDXL Inpainting",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE override"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 8,
+    "height": 1024,
+    "sampling_method": "euler_a",
+    "scheduler": "discrete",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "sdxl-turbo",
+   "name": "SDXL Turbo",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 512,
+    "steps": 1,
+    "width": 512
+   }
+  },
+  {
+   "id": "sdxs",
+   "name": "SDXS",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 512,
+    "steps": 1,
+    "width": 512
+   }
+  },
+  {
+   "id": "sefi-image",
+   "name": "SeFi Image 5B RL",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 VL 4B Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "sampling_method": "euler",
+    "steps": 20
+   }
+  },
+  {
+   "id": "sensenova-u15",
+   "name": "SenseNova U1.5",
+   "slots": [
+    {
+     "id": "model",
+     "category": "checkpoints",
+     "categories": [
+      "checkpoints"
+     ],
+     "required": true,
+     "label": "Checkpoint"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "cfg_scale": 4,
+    "flow_shift": 3,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 1024
+   }
+  },
+  {
+   "id": "wan21-flf2v",
+   "name": "Wan 2.1 FLF2V 14B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "clip_vision",
+     "category": "clip_vision",
+     "categories": [
+      "clip_vision"
+     ],
+     "required": true,
+     "label": "CLIP Vision H"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "flow_shift": 16,
+    "height": 720,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 21,
+    "width": 1280
+   }
+  },
+  {
+   "id": "wan21-i2v",
+   "name": "Wan 2.1 I2V",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    },
+    {
+     "id": "clip_vision",
+     "category": "clip_vision",
+     "categories": [
+      "clip_vision"
+     ],
+     "required": false,
+     "label": "CLIP Vision H (Wan 2.1 I2V)"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "flow_shift": 3,
+    "fps": 16,
+    "height": 480,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 832
+   }
+  },
+  {
+   "id": "wan21-t2v",
+   "name": "Wan 2.1 T2V",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "flow_shift": 5,
+    "fps": 16,
+    "height": 720,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "wan21-vace",
+   "name": "Wan 2.1 VACE 1.3B / 14B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "flow_shift": 16,
+    "height": 480,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 832
+   }
+  },
+  {
+   "id": "wan22-i2v",
+   "name": "Wan 2.2 I2V A14B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Low-noise diffusion model"
+    },
+    {
+     "id": "high_noise_diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "High-noise diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3.5,
+    "flow_shift": 5,
+    "fps": 16,
+    "height": 720,
+    "high_noise_steps": -1,
+    "moe_boundary": 0.9,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "wan22-s2v",
+   "name": "Wan 2.2 S2V 14B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "audio_encoder",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Wav2Vec2 Large English"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4.5,
+    "flow_shift": 3,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33
+   }
+  },
+  {
+   "id": "wan22-t2v",
+   "name": "Wan 2.2 T2V A14B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Low-noise diffusion model"
+    },
+    {
+     "id": "high_noise_diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "High-noise diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.1 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 3,
+    "flow_shift": 12,
+    "fps": 16,
+    "height": 720,
+    "high_noise_steps": -1,
+    "moe_boundary": 0.875,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "wan22-ti2v-5b",
+   "name": "Wan 2.2 TI2V 5B",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "t5xxl",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "UMT5-XXL"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "Wan 2.2 VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 5,
+    "flow_shift": 5,
+    "height": 704,
+    "sampling_method": "euler",
+    "steps": 20,
+    "video_frames": 33,
+    "width": 1280
+   }
+  },
+  {
+   "id": "z-image",
+   "name": "Z-Image",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 4,
+    "height": 1280,
+    "sampling_method": "euler",
+    "steps": 20,
+    "width": 720
+   }
+  },
+  {
+   "id": "z-image-l2p",
+   "name": "Z-Image L2P",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 4B Text Encoder"
+    }
+   ],
+   "required_any": [],
+   "defaults": {
+    "sampling_method": "euler",
+    "scheduler": "discrete"
+   }
+  },
+  {
+   "id": "z-image-turbo",
+   "name": "Z-Image Turbo",
+   "slots": [
+    {
+     "id": "diffusion_model",
+     "category": "diffusion_models",
+     "categories": [
+      "diffusion_models"
+     ],
+     "required": true,
+     "label": "Diffusion model"
+    },
+    {
+     "id": "llm",
+     "category": "text_encoders",
+     "categories": [
+      "text_encoders"
+     ],
+     "required": true,
+     "label": "Qwen 3 Text Encoder"
+    },
+    {
+     "id": "vae",
+     "category": "vae",
+     "categories": [
+      "vae"
+     ],
+     "required": false,
+     "label": "VAE"
+    },
+    {
+     "id": "tae",
+     "category": "vae",
+     "categories": [
+      "vae",
+      "vae_approx"
+     ],
+     "required": false,
+     "label": "TAE"
+    }
+   ],
+   "required_any": [
+    [
+     "vae",
+     "tae"
+    ]
+   ],
+   "defaults": {
+    "cfg_scale": 1,
+    "height": 1024,
+    "sampling_method": "euler",
+    "steps": 9,
+    "width": 1024
+   }
+  }
+ ]
+}

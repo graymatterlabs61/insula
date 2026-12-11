@@ -1,0 +1,33 @@
+id: safety-age-classifier
+name: "Safety Pack: apparent-age model"
+publisher: dima806 (ONNX by onnx-community)
+description: Estimates apparent age from faces in explicit outputs, so Insula can discard any that show a minor. Part of what unlocks adult mode.
+modality: safety
+tasks: [ classify ]
+engine: onnx
+status: ready
+params_b: 0.086
+content: filtered
+content_note: Safety tool. ViT fine-tuned on FairFace age buckets; 0-19 counts as a minor, so it errs toward blocking.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/dima806/fairface_age_image_detection"
+common_files: []
+variants:
+  - id: fp16
+    label: FP16
+    quality: 100
+    files:
+      - role: model
+        repo: onnx-community/fairface_age_image_detection-ONNX
+        path: onnx/model_fp16.onnx
+        bytes: 171812148
+        dest: safety/age
+        sha256: 5068d6cd9106e20899292c5047ba38980c215eadac5c1819dd1aebd7089714e1
+        revision: fd04cddf04982f6acc1ac76fb1a31b44c9285596
+tags: [ safety-pack ]
+verified: true

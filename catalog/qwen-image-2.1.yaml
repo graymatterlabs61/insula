@@ -1,0 +1,67 @@
+id: qwen-image-2.1
+name: Qwen Image 2.1
+publisher: Qwen
+description: "Qwen's image model: makes and edits images, with clean text in many languages."
+modality: image
+tasks: [ t2i, i2i, edit ]
+engine: sd
+status: ready
+sd:
+  recipe: qwen-image-21
+  defaults:
+    steps: 20
+    cfg: 1
+    width: 1024
+    height: 1024
+arch: qwenimage21
+params_b: 7.1
+content: unknown
+content_note: No published details on safety tuning.
+license:
+  id: qwen-research
+  url: "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE"
+  commercial_use: "no"
+  outputs_commercial: conditional
+  note: "Qwen Research License. Commercial use needs permission from Alibaba."
+gated: false
+source: "https://huggingface.co/Qwen/Qwen-Image-2.1"
+common_files:
+  - role: llm
+    repo: Comfy-Org/Qwen-Image-2.1
+    path: text_encoders/qwen3vl_8b_int8_convrot.safetensors
+    bytes: 9350798360
+    dest: text_encoders
+    revision: aacf31a6d48e707f352ecba714cee0680da3479b
+    sha256: 8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f
+  - role: vae
+    repo: Comfy-Org/Qwen-Image-2.1
+    path: vae/qwen_image_2.1_vae_bf16.safetensors
+    bytes: 675509688
+    dest: vae
+    revision: aacf31a6d48e707f352ecba714cee0680da3479b
+    sha256: bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9
+variants:
+  - id: bf16
+    label: BF16
+    quality: 100
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Qwen-Image-2.1
+        path: diffusion_models/qwen_image_2.1_bf16.safetensors
+        bytes: 14230280616
+        dest: diffusion_models
+        revision: aacf31a6d48e707f352ecba714cee0680da3479b
+        sha256: 89f4158d066cc33906a199fca85634f766892dd78f49b6698dabf187ac86c4bc
+  - id: int8
+    label: INT8
+    quality: 94
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Qwen-Image-2.1
+        path: diffusion_models/qwen_image_2.1_int8_convrot.safetensors
+        bytes: 7256783064
+        dest: diffusion_models
+        revision: aacf31a6d48e707f352ecba714cee0680da3479b
+        sha256: cb74113cb03faecd79611b01fd7fd642f0aa60d6f0b95086abee214d75eaa57d
+tags: []
+verified: true

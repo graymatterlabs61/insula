@@ -1,0 +1,38 @@
+id: mistral-small-3.2-24b
+name: Mistral Small 3.2 24B
+publisher: Mistral AI
+description: Capable 24B model with good instruction following. Comfortable on 16 to 24 GB.
+modality: llm
+tasks: [ chat, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 40
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 16384
+  ctx_max: 131072
+params_b: 24.0
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 72
+    files:
+      - role: model
+        repo: unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF
+        path: Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf
+        bytes: 14333922848
+        dest: llm/mistral-small-3.2-24b
+        sha256: a3cc56310807ed0d145eaf9f018ccda9ae7ad8edb41ec870aa2454b0d4700b3c
+        revision: b750ec2299225e492f1bd27cab88a0a595fa848f
+tags: []
+verified: true

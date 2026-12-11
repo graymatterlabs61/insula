@@ -1,0 +1,73 @@
+id: chroma1-hd
+name: Chroma1 HD
+publisher: lodestones
+description: FLUX-derived model trained without content filtering. Wide range of styles and subjects.
+modality: image
+tasks: [ t2i ]
+engine: sd
+status: ready
+sd:
+  recipe: chroma
+  defaults:
+    steps: 20
+    cfg: 3
+    width: 1024
+    height: 1024
+arch: chroma
+params_b: 8.9
+content: unfiltered
+content_note: Trained without content filtering.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/lodestones/Chroma1-HD"
+common_files:
+  - role: vae
+    repo: Comfy-Org/z_image_turbo
+    path: split_files/vae/ae.safetensors
+    bytes: 335304388
+    dest: vae
+    sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+    revision: 6fc90a3b1b653e935a0d175e260736de25b84df5
+variants:
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: silveroxides/Chroma1-HD-GGUF
+        path: Chroma1-HD-Q8_0.gguf
+        bytes: 9735409824
+        dest: diffusion_models
+        sha256: 8c8d66177bfc584573dd21584399ebc1f00bde60acbbc48ac3cc8f58f10c6094
+        revision: d3b77bf4eb5b84c0b50e9a1e83f6e8074ed85f82
+      - role: t5xxl
+        repo: comfyanonymous/flux_text_encoders
+        path: t5xxl_fp16.safetensors
+        bytes: 9787841024
+        dest: text_encoders
+        sha256: 6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635
+        revision: 6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 80
+    files:
+      - role: diffusion_model
+        repo: silveroxides/Chroma1-HD-GGUF
+        path: Chroma1-HD-Q4_K_M.gguf
+        bytes: 5566533792
+        dest: diffusion_models
+        sha256: 086f561e371d442b82b2c3689149da75046754c62a35293932cda397fc2bf9d2
+        revision: d3b77bf4eb5b84c0b50e9a1e83f6e8074ed85f82
+      - role: t5xxl
+        repo: comfyanonymous/flux_text_encoders
+        path: t5xxl_fp8_e4m3fn.safetensors
+        bytes: 4893934904
+        dest: text_encoders
+        sha256: 7d330da4816157540d6bb7838bf63a0f02f573fc48ca4d8de34bb0cbfd514f09
+        revision: 6af2a98e3f615bdfa612fbd85da93d1ed5f69ef5
+tags: []
+verified: true

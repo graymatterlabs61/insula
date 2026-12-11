@@ -1,0 +1,68 @@
+# PRs opened with GITHUB_TOKEN do not start CI; close and reopen the PR to run checks.
+name: Catalog watch
+
+# Weekly: drafts catalog files for new chat models (one PR for the owner to review and merge), and keeps the
+# "Engine supports, catalog lacks" issue current for image and video recipes no catalog file uses yet.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: catalog-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run catalog:watch -- archs
+      - run: npm run catalog:watch -- draft
+      - name: Open the catalog PR
+        run: |
+          kept() { node -p "require('./.catalog-watch/drafted.json').filter((d) => require('fs').existsSync('catalog/' + d.id + '.yaml')).length"; }
+          title=""
+          if [ "$(kept)" -gt 0 ]; then
+            npm run catalog:sync
+            npm run catalog:watch -- finish
+            if [ -s .catalog-watch/kept.txt ]; then title="Catalog: new chat models $(date -u +%F)"; fi
+          fi
+          if [ -z "$title" ] && ! git diff --quiet -- catalog/engine/llm-archs.json; then
+            title="Catalog: llama.cpp architectures"
+            echo "The pinned llama.cpp (engines.lock.json) knows new model architectures. Library's Untested shelf and the weekly watch read this list." > .catalog-watch/pr.md
+          fi
+          if [ -z "$title" ]; then echo "Nothing new."; exit 0; fi
+          branch="catalog-watch/$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          # Only the archs list and the drafts that passed: catalog:sync also rewrites other YAMLs, and a network blip there must not ship.
+          git add catalog/engine/llm-archs.json
+          if [ -s .catalog-watch/kept.txt ]; then xargs git add -- < .catalog-watch/kept.txt; fi
+          git commit -m "$title"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "$title" --body-file .catalog-watch/pr.md
+      - name: Update the engine-gap issue
+        run: |
+          if [ ! -s .catalog-watch/issue.md ]; then echo "Every engine recipe has a catalog file."; exit 0; fi
+          n=$(gh issue list --state open --search "Engine supports, catalog lacks in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file .catalog-watch/issue.md
+          else
+            gh issue create --title "Engine supports, catalog lacks" --body-file .catalog-watch/issue.md
+          fi

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.superpowers/
+*.log
+.env
+*.pem
+coverage/
+test-results/
+playwright-report/
+.insula-test-*/
+.insula-test-e2e/
+dist-pkg/
+.playwright-mcp/
+.catalog-watch/
+
+# Internal company notes; not part of the product.
+company/
+
+# Private: never published (T-013, critic run3)
+.claude/
+docs/boardroom/
+docs/superpowers/

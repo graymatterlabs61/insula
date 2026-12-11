@@ -1,0 +1,45 @@
+id: qwen3-asr-0.6b
+name: Qwen3 ASR 0.6B
+publisher: Qwen
+description: "Lighter speech to text for the mic button. 1 GB, fine on a CPU. Same 30 languages as the 1.7B."
+modality: audio
+tasks: [ asr ]
+engine: llama
+status: ready
+llm:
+  n_layers: 28
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 8192
+  ctx_max: 65536
+params_b: 0.6
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+common_files: []
+variants:
+  - id: q8_0
+    label: Q8_0 + audio encoder
+    quality: 98
+    files:
+      - role: model
+        repo: ggml-org/Qwen3-ASR-0.6B-GGUF
+        path: Qwen3-ASR-0.6B-Q8_0.gguf
+        bytes: 804749536
+        dest: llm/qwen3-asr-0.6b
+        sha256: 05c9e10cecb37f6fc0cac0e786195dba82f12c15021f0b8a09473dbf3b6f090d
+        revision: b98bf4381df3b400b929dcaff0dc83b6dafe221b
+      - role: mmproj
+        repo: ggml-org/Qwen3-ASR-0.6B-GGUF
+        path: mmproj-Qwen3-ASR-0.6B-Q8_0.gguf
+        bytes: 214392544
+        dest: llm/qwen3-asr-0.6b
+        sha256: 3b5e371a03e7d14bc1b5a66f38ff3c5eec3a99b3f96deb72b3814da9adafb16d
+        revision: b98bf4381df3b400b929dcaff0dc83b6dafe221b
+tags: [ voice ]
+verified: true

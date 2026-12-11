@@ -1,0 +1,77 @@
+name: Bug report
+description: Something broke, or a grade is wrong for your machine.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Hardware details matter: most problems depend on the GPU, its memory and the backend.
+        Found a security problem? Don't open an issue; see SECURITY.md for private reporting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Paste error messages as text.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Insula version
+      description: Output of `insula --version` (or `npx insula-studio --version`; from a clone, `node apps/server/bin/insula.js --version`).
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: os_version
+    attributes:
+      label: OS version
+      placeholder: "Windows 11 24H2 / macOS 15.4 / Ubuntu 24.04"
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU and VRAM
+      description: As shown on the Machine screen (GPU name and "GPU memory"). Write "none" if Insula found no GPU.
+      placeholder: "NVIDIA GeForce RTX 4060 Laptop GPU, 8.0 GB"
+    validations:
+      required: true
+  - type: input
+    id: backend
+    attributes:
+      label: Backend
+      description: The "Backend" value on the Machine screen.
+      placeholder: "CUDA / Metal / Vulkan (experimental) / CPU"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: System RAM
+      placeholder: "32 GB"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Output of `node --version`.
+      placeholder: "v22.13.1"
+  - type: input
+    id: grade
+    attributes:
+      label: Model and grade
+      description: If the bug involves a model, its name, variant, and the grade Insula showed (Best, Good, Slow, CPU only, Not capable), and whether it said "measured".
+      placeholder: "z-image-turbo q8_0: Good (estimated)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Terminal output from the `insula` process around the failure. Remove anything you don't want public, such as folder paths.
+      render: text

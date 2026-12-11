@@ -1,0 +1,46 @@
+id: ace-step-1.5-turbo
+name: ACE-Step 1.5 Turbo
+publisher: ACE Studio
+description: Songs with vocals from a text prompt and lyrics.
+modality: audio
+tasks: [ music ]
+engine: comfyui
+status: roadmap
+roadmap_release: v1.2
+params_b: 3.5
+content: unknown
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/ACE-Step/Ace-Step1.5"
+common_files: []
+variants:
+  - id: default
+    quality: 100
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/ACE-Step-1.5
+        path: split_files/diffusion_models/acestep_v1.5_turbo.safetensors
+        bytes: 4787825604
+        dest: audio
+        sha256: 3f6e0797fad420a39bd33979eb6e840e30989e34a3794e843d23b60ec6e422d7
+        revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+      - role: llm
+        repo: Comfy-Org/ACE-Step-1.5
+        path: split_files/text_encoders/qwen_0.6b_ace15.safetensors
+        bytes: 1191588248
+        dest: audio
+        sha256: fd4590c82153b8ddb67e15a2e7aaa8afa8b83a858c8a9b82a4831063156aa7a7
+        revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+      - role: vae
+        repo: Comfy-Org/ACE-Step-1.5
+        path: split_files/vae/ace_1.5_vae.safetensors
+        bytes: 337431732
+        dest: audio
+        sha256: 6de92e3a862acd287e08b024ac90f0783a8635451b728721a33ff03565bcb2bb
+        revision: 371bb1680f8c88d8c1083f6ffb6330d3d55bff76
+tags: []
+verified: true

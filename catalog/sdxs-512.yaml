@@ -1,0 +1,54 @@
+id: sdxs-512
+name: SDXS 512
+publisher: IDKiro
+description: "Tiny one-step model. Makes a 512 px picture in seconds, even on a laptop with no graphics card."
+modality: image
+tasks: [ t2i ]
+engine: sd
+status: ready
+sd:
+  recipe: sdxs
+  defaults:
+    steps: 1
+    cfg: 1
+    width: 512
+    height: 512
+# ponytail: priced as SD 1.5 (its parent); SDXS has a smaller U-Net, so the estimate runs slow. A bench run replaces it.
+arch: sd15
+params_b: 0.45
+content: unknown
+content_note: Distilled from DreamShaper. No published safety tuning details.
+license:
+  id: openrail++
+  url: "https://huggingface.co/IDKiro/sdxs-512-dreamshaper"
+  commercial_use: conditional
+  outputs_commercial: conditional
+  note: Use-based restrictions apply.
+gated: false
+source: "https://huggingface.co/IDKiro/sdxs-512-dreamshaper"
+common_files: []
+variants:
+  - id: fp16
+    label: FP16
+    quality: 100
+    files:
+      - role: model
+        repo: akleine/sdxs-512
+        path: sdxs.safetensors
+        dest: checkpoints
+        revision: 17ef024d73ebee1db9b0643f9c90454dae6c5772
+        bytes: 882587118
+        sha256: 6cca5bfd11b588cdfb4602018c7e623d24c95fdfdc5ab2d4b9e6978b3186980f
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: model
+        repo: concedo/sdxs-512-tinySDdistilled-GGUF
+        path: sdxs-512-tinySDdistilled_Q8_0.gguf
+        dest: checkpoints
+        revision: 3144d898d61492f8382ffcabec055733fc5b2a0e
+        bytes: 682847200
+        sha256: 409ab23582ee074c6b9d5395784fc0741b0599fb9d138686c69087c71678eb6a
+tags: [ starter ]
+verified: true

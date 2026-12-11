@@ -1,0 +1,38 @@
+id: qwen3-14b
+name: Qwen3 14B
+publisher: Qwen
+description: Noticeably smarter than 8B. Wants 12 GB or more.
+modality: llm
+tasks: [ chat, reasoning, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 40
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 16384
+  ctx_max: 32768
+params_b: 14.8
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen3-14B"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 72
+    files:
+      - role: model
+        repo: unsloth/Qwen3-14B-GGUF
+        path: Qwen3-14B-Q4_K_M.gguf
+        bytes: 9001753984
+        dest: llm/qwen3-14b
+        sha256: 5eaa0870bd81ed3b58a630a271234cfa604e43ffb3a19cd68e54a80dd9d52a66
+        revision: a04a82c4739b3ef5fa6da7d10261db2c67dd1985
+tags: []
+verified: true

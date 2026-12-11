@@ -1,0 +1,49 @@
+id: qwen3-8b
+name: Qwen3 8B
+publisher: Qwen
+description: Strong general chat and reasoning with a thinking mode. Fits 8 GB cards at 4-bit.
+modality: llm
+tasks: [ chat, reasoning, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 36
+  n_kv_heads: 8
+  head_dim: 128
+  ctx_default: 16384
+  ctx_max: 32768
+params_b: 8.2
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen3-8B"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 72
+    files:
+      - role: model
+        repo: unsloth/Qwen3-8B-GGUF
+        path: Qwen3-8B-Q4_K_M.gguf
+        bytes: 5027784512
+        dest: llm/qwen3-8b
+        sha256: 120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4
+        revision: a6adef130ffb23ddaf1a62fec9dced968c9bc482
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: model
+        repo: unsloth/Qwen3-8B-GGUF
+        path: Qwen3-8B-Q8_0.gguf
+        bytes: 8709519168
+        dest: llm/qwen3-8b
+        sha256: 0cfbf745760f07a76ddeb358dd025a27f2e11d1ca9c9a4169a373d52990fe86e
+        revision: a6adef130ffb23ddaf1a62fec9dced968c9bc482
+tags: []
+verified: true

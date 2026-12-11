@@ -1,0 +1,40 @@
+id: gemma-3-12b-it-abliterated
+name: Gemma 3 12B Abliterated
+publisher: mlabonne
+description: Gemma 3 12B with refusals removed by abliteration. Gemma terms still apply.
+modality: llm
+tasks: [ chat ]
+engine: llama
+status: ready
+llm:
+  n_layers: 48
+  n_kv_heads: 8
+  head_dim: 256
+  ctx_default: 16384
+  ctx_max: 131072
+params_b: 12.2
+content: unfiltered
+content_note: Safety tuning removed (abliterated).
+license:
+  id: gemma
+  url: "https://ai.google.dev/gemma/terms"
+  commercial_use: conditional
+  outputs_commercial: conditional
+  note: Gemma Terms of Use and Prohibited Use Policy apply.
+gated: false
+source: "https://huggingface.co/mlabonne/gemma-3-12b-it-abliterated"
+common_files: []
+variants:
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 70
+    files:
+      - role: model
+        repo: mlabonne/gemma-3-12b-it-abliterated-GGUF
+        path: gemma-3-12b-it-abliterated.q4_k_m.gguf
+        bytes: 7300778336
+        dest: llm/gemma-3-12b-it-abliterated
+        sha256: 4958a5dfc41390e319418e7e6c317bc74d4fe9c3089ed8880394ed3a051292f6
+        revision: e99078f7ff610e23afa33ecdcb5dfb07205fefef
+tags: []
+verified: true

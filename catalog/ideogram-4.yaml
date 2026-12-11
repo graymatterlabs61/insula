@@ -1,0 +1,81 @@
+id: ideogram-4
+name: Ideogram 4
+publisher: Ideogram
+description: "Ideogram's open model. Strong at posters, logos and typography."
+modality: image
+tasks: [ t2i, i2i ]
+engine: sd
+status: ready
+sd:
+  recipe: ideogram4
+  defaults:
+    steps: 20
+    cfg: 7
+    width: 1024
+    height: 1024
+arch: ideogram4
+params_b: 9.2
+content: unknown
+content_note: No published details on safety tuning.
+license:
+  id: ideogram-non-commercial
+  url: "https://huggingface.co/ideogram-ai/ideogram-4-fp8/blob/main/LICENSE.md"
+  commercial_use: "no"
+  outputs_commercial: conditional
+  note: "Ideogram Non-Commercial Model Agreement."
+gated: false
+source: "https://huggingface.co/ideogram-ai/ideogram-4-fp8"
+common_files:
+  - role: llm
+    repo: Comfy-Org/Ideogram-4
+    path: text_encoders/qwen3vl_8b_fp8_scaled.safetensors
+    bytes: 10588637512
+    dest: text_encoders
+    revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+    sha256: 4ba424cf62e51392e4d1a39933e803706f4e823c1065f36aaf149c6453f66bcd
+  - role: vae
+    repo: Comfy-Org/Ideogram-4
+    path: vae/flux2-vae.safetensors
+    bytes: 336211292
+    dest: vae
+    revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+    sha256: 868fe7b343cc8f3a19dbcfcafbc3d5f888802be3f89bd81b65b3621a066ce8f3
+variants:
+  - id: fp8
+    label: FP8
+    quality: 100
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Ideogram-4
+        path: diffusion_models/ideogram4_fp8_scaled.safetensors
+        bytes: 9280741285
+        dest: diffusion_models
+        revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+        sha256: 49a946f1b0f8bcf5eab7d3b1ecc7b453c104e034cb1b592032745692724bd306
+      - role: uncond_diffusion_model
+        repo: Comfy-Org/Ideogram-4
+        path: diffusion_models/ideogram4_unconditional_fp8_scaled.safetensors
+        bytes: 9280741293
+        dest: diffusion_models
+        revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+        sha256: 9b359007dae162cca7591d00868feea733eb7c56e56e3a214a4d5a9a2a07cd60
+  - id: int8
+    label: INT8
+    quality: 97
+    files:
+      - role: diffusion_model
+        repo: Comfy-Org/Ideogram-4
+        path: diffusion_models/ideogram4_int8_convrot.safetensors
+        bytes: 9583465712
+        dest: diffusion_models
+        revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+        sha256: a9164002943463b4c7b2abd88c82a488c088acc35762651e4d8604d6ce4a163d
+      - role: uncond_diffusion_model
+        repo: Comfy-Org/Ideogram-4
+        path: diffusion_models/ideogram4_unconditional_int8_convrot.safetensors
+        bytes: 9583465712
+        dest: diffusion_models
+        revision: 2aa6c75ce6d5fabded0ca4d0f76abbfaf8edc87d
+        sha256: cd03ed94f244c9cb705e7d30ca0f40b5f5b004bb20674117adff88d16416c23d
+tags: []
+verified: true

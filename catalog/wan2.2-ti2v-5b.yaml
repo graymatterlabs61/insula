@@ -1,0 +1,75 @@
+id: wan2.2-ti2v-5b
+name: Wan 2.2 TI2V 5B
+publisher: Wan-AI
+description: Text-to-video and image-to-video in one 5B model. 720p capable; the realistic choice for 8 to 16 GB.
+modality: video
+tasks: [ t2v, i2v ]
+engine: sd
+status: ready
+sd:
+  recipe: wan22-ti2v-5b
+  defaults:
+    steps: 20
+    cfg: 5
+    width: 1280
+    height: 704
+    frames: 33
+    fps: 24
+arch: wan5b
+params_b: 5.0
+content: unknown
+content_note: No published details on safety tuning.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B"
+common_files:
+  - role: vae
+    repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged
+    path: split_files/vae/wan2.2_vae.safetensors
+    bytes: 1409400960
+    dest: vae
+    sha256: e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156
+    revision: 5df3a4a3ed0628002308022198249dbbbd045d09
+variants:
+  - id: q8_0
+    label: Q8_0
+    quality: 95
+    files:
+      - role: diffusion_model
+        repo: QuantStack/Wan2.2-TI2V-5B-GGUF
+        path: Wan2.2-TI2V-5B-Q8_0.gguf
+        bytes: 5400179040
+        dest: diffusion_models
+        sha256: 57bece983817ab2f957546683bb670f13be7d99022d45674840cd999a050ea8f
+        revision: 57437632ddd08bdcbd1508c866aa22e126ed51d2
+      - role: t5xxl
+        repo: city96/umt5-xxl-encoder-gguf
+        path: umt5-xxl-encoder-Q8_0.gguf
+        bytes: 6043068256
+        dest: text_encoders
+        sha256: 2521d4de0bf9e1cc6549866463ceae85e4ec3239bc6063f7488810be39033bbc
+        revision: b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7
+  - id: q4_k_m
+    label: Q4_K_M
+    quality: 80
+    files:
+      - role: diffusion_model
+        repo: QuantStack/Wan2.2-TI2V-5B-GGUF
+        path: Wan2.2-TI2V-5B-Q4_K_M.gguf
+        bytes: 3433116000
+        dest: diffusion_models
+        sha256: 95b19697b7f98e65b0a543640e9ca7b4dfec32e2a6e3731e8e10708be52655e2
+        revision: 57437632ddd08bdcbd1508c866aa22e126ed51d2
+      - role: t5xxl
+        repo: city96/umt5-xxl-encoder-gguf
+        path: umt5-xxl-encoder-Q4_K_M.gguf
+        bytes: 3655145312
+        dest: text_encoders
+        sha256: 17cf97a5bbbc60a646d6105b832b6f657ce904a8a1ad970e4b59df0c67584a40
+        revision: b535255bee98c2b0a59ea7c0ae2dcd0c6657b3b7
+tags: []
+verified: true

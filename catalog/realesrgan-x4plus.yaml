@@ -1,0 +1,34 @@
+id: realesrgan-x4plus
+name: Real-ESRGAN x4plus
+publisher: Xintao Wang
+description: Classic 4x upscaler for photos and renders.
+modality: upscale
+tasks: [ upscale ]
+engine: sd
+status: ready
+arch: esrgan
+params_b: 0.017
+content: filtered
+content_note: Upscaler; does not create new content.
+license:
+  id: bsd-3-clause
+  url: "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://github.com/xinntao/Real-ESRGAN"
+common_files: []
+variants:
+  - id: fp32
+    label: FP32
+    quality: 100
+    files:
+      - role: upscaler
+        repo: hlky/RealESRGAN_x4plus
+        path: diffusion_pytorch_model.safetensors
+        bytes: 66857868
+        dest: upscale_models
+        sha256: 12d96825b1fab0b746db27dc9f88e2fef15840a982d3e8feab308116f909a53f
+        revision: d26309077818f05b76b5ee81f80e745814f183db
+tags: [ format-check-pending ]
+verified: true

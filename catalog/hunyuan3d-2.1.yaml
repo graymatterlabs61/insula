@@ -1,0 +1,33 @@
+id: hunyuan3d-2.1
+name: Hunyuan3D 2.1
+publisher: Tencent
+description: Image to textured 3D mesh.
+modality: 3d
+tasks: [ i2-3d ]
+engine: comfyui
+status: roadmap
+roadmap_release: v1.2
+params_b: 3.3
+content: unknown
+license:
+  id: tencent-hunyuan-community
+  url: "https://huggingface.co/tencent/Hunyuan3D-2.1/blob/main/LICENSE"
+  commercial_use: conditional
+  outputs_commercial: conditional
+  note: "License does not cover the EU, UK or South Korea."
+gated: false
+source: "https://huggingface.co/tencent/Hunyuan3D-2.1"
+common_files: []
+variants:
+  - id: default
+    quality: 100
+    files:
+      - role: model
+        repo: Comfy-Org/Hunyuan-3D-2.1
+        path: hunyuan_3d_v2.1.safetensors
+        bytes: 7365943290
+        dest: 3d
+        sha256: 5f21e98a6cb99b13b5e224abaee33929570fff7af2b6a0060001559a04ba9d72
+        revision: d28dcff0eb85a3740955e24cb1d53def66591278
+tags: []
+verified: true

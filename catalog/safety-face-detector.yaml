@@ -1,0 +1,33 @@
+id: safety-face-detector
+name: "Safety Pack: face detector"
+publisher: Linzaer (ONNX Model Zoo)
+description: Finds faces in input photos and outputs, so the age check looks at faces and explicit edits of real photos are discarded. Part of what unlocks adult mode.
+modality: safety
+tasks: [ classify ]
+engine: onnx
+status: ready
+params_b: 0.0003
+content: filtered
+content_note: Safety tool. Ultra-Light-Fast-Generic-Face-Detector RFB-320.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/onnxmodelzoo/version-RFB-320"
+common_files: []
+variants:
+  - id: fp32
+    label: FP32
+    quality: 100
+    files:
+      - role: model
+        repo: onnxmodelzoo/version-RFB-320
+        path: version-RFB-320.onnx
+        bytes: 1270727
+        dest: safety/face
+        sha256: 34cd7e60aeff28744c657de7a3dc64e872d506741de66987f3426f2b79f88017
+        revision: 6fd293d22b523ec88959f104b8eef5395e3adfbc
+tags: [ safety-pack ]
+verified: true

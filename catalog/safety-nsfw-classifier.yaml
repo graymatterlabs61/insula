@@ -1,0 +1,33 @@
+id: safety-nsfw-classifier
+name: "Safety Pack: content classifier"
+publisher: Falconsai (ONNX by onnx-community)
+description: Image classifier used by the Safety Pack to check outputs. Part of what unlocks adult mode.
+modality: safety
+tasks: [ classify ]
+engine: onnx
+status: ready
+params_b: 0.086
+content: filtered
+content_note: Safety tool.
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Falconsai/nsfw_image_detection"
+common_files: []
+variants:
+  - id: fp16
+    label: FP16
+    quality: 100
+    files:
+      - role: model
+        repo: onnx-community/nsfw_image_detection-ONNX
+        path: onnx/model_fp16.onnx
+        bytes: 171801382
+        dest: safety
+        sha256: edf335fa01a597a65e339ca953609b3741477470e20aa3e683a0bdde104d8471
+        revision: 1ceb3c7fe1e9f3f2507e6df577437f23a9149fd5
+tags: [ safety-pack ]
+verified: true

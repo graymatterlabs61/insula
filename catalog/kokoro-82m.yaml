@@ -1,0 +1,32 @@
+id: kokoro-82m
+name: Kokoro 82M
+publisher: hexgrad
+description: "Tiny, natural-sounding text-to-speech. Runs comfortably on a CPU."
+modality: audio
+tasks: [ tts ]
+engine: onnx
+status: roadmap
+roadmap_release: v1.2
+params_b: 0.082
+content: unknown
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/hexgrad/Kokoro-82M"
+common_files: []
+variants:
+  - id: default
+    quality: 100
+    files:
+      - role: model
+        repo: onnx-community/Kokoro-82M-v1.0-ONNX
+        path: onnx/model_fp16.onnx
+        bytes: 163234740
+        dest: audio
+        sha256: ba4527a874b42b21e35f468c10d326fdff3c7fc8cac1f85e9eb6c0dfc35c334a
+        revision: 1939ad2a8e416c0acfeecc08a694d14ef25f2231
+tags: []
+verified: true

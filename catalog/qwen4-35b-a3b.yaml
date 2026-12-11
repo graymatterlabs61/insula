@@ -1,0 +1,71 @@
+id: qwen4-35b-a3b
+name: Qwen4 35B-A3B
+publisher: Qwen
+description: "Qwen's newest model: strong chat, thinking and image understanding. Only about 3B of its parameters work on each word, so it runs with part of it in system RAM."
+modality: llm
+tasks: [ chat, reasoning, vision, tools ]
+engine: llama
+status: ready
+llm:
+  n_layers: 41
+  n_kv_heads: 2
+  head_dim: 256
+  ctx_default: 16384
+  ctx_max: 1048576
+  active_params_b: 3
+params_b: 56.8
+content: filtered
+license:
+  id: apache-2.0
+  url: "https://www.apache.org/licenses/LICENSE-2.0"
+  commercial_use: "yes"
+  outputs_commercial: "yes"
+gated: false
+source: "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+common_files:
+  - role: mmproj
+    repo: unsloth/Qwen4-35B-A3B-GGUF
+    path: mmproj-BF16.gguf
+    bytes: 902822144
+    dest: llm/qwen4-35b-a3b
+    revision: 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c
+    sha256: db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e
+variants:
+  - id: ud-iq3_xxs
+    label: IQ3_XXS
+    quality: 58
+    files:
+      - role: model
+        repo: unsloth/Qwen4-35B-A3B-GGUF
+        path: UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
+        bytes: 17214963808
+        dest: llm/qwen4-35b-a3b
+        revision: 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c
+        sha256: baf836c679dd4613b4a91948a70e9aa7ca7ce4f5195083f9e46b60b6c0cd9f30
+      - role: model
+        repo: unsloth/Qwen4-35B-A3B-GGUF
+        path: UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf
+        bytes: 11520258240
+        dest: llm/qwen4-35b-a3b
+        revision: 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c
+        sha256: 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+  - id: ud-q4_k_xl
+    label: Q4_K_XL
+    quality: 78
+    files:
+      - role: model
+        repo: unsloth/Qwen4-35B-A3B-GGUF
+        path: UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+        bytes: 24719106144
+        dest: llm/qwen4-35b-a3b
+        revision: 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c
+        sha256: df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6
+      - role: model
+        repo: unsloth/Qwen4-35B-A3B-GGUF
+        path: UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+        bytes: 11520258240
+        dest: llm/qwen4-35b-a3b
+        revision: 252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c
+        sha256: 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4
+tags: []
+verified: true

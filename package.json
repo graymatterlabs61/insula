@@ -1,0 +1,41 @@
+{
+  "name": "insula",
+  "private": true,
+  "version": "0.4.0",
+  "description": "Insula by Gray Matter Labs: a local AI studio that knows what your machine can run.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "npm run build -w @graymatterlabs/insula-web && node apps/server/bin/insula.js",
+    "build": "npm run build -w @graymatterlabs/insula-web",
+    "test": "vitest run",
+    "typecheck": "tsc -p packages/core && tsc -p apps/server --noEmit && tsc -p apps/web --noEmit",
+    "catalog:sync": "node --experimental-strip-types scripts/catalog-sync.ts",
+    "catalog:keygen": "tsx scripts/catalog-keygen.ts",
+    "catalog:publish": "tsx scripts/catalog-publish.ts",
+    "catalog:watch": "tsx scripts/catalog-watch.ts",
+    "engines:lock": "node --experimental-strip-types scripts/engines-lock.ts",
+    "e2e": "playwright test",
+    "package": "node --experimental-strip-types --no-warnings scripts/package.ts",
+    "lint": "oxlint --deny-warnings",
+    "engines:recipes": "node --experimental-strip-types scripts/engine-recipes.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.97.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
